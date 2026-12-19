@@ -29,6 +29,8 @@ def test_config_schema_envelope(capsys: pytest.CaptureFixture[str]) -> None:
     assert run(PumpProvider, ["--config-schema"]) == 0
     env = json.loads(capsys.readouterr().out)
     assert env["config_schema_version"] == 1 and env["provider"] == "anolis-provider-test"
+    # The workbench refuses to import an envelope without it (anolis-protocol#119).
+    assert env["provider_version"] == "1.2.3"
     assert env["schema"]["$schema"] == "https://json-schema.org/draft/2020-12/schema"
     assert env["schema"]["additionalProperties"] is False
 

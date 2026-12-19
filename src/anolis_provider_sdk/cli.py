@@ -128,7 +128,12 @@ def run(provider_cls: type[Provider], argv: Sequence[str] | None = None) -> int:
         print(f"{name} {provider_cls.version}")
         return 0
     if args == ["--config-schema"]:
-        envelope = {"config_schema_version": 1, "provider": name, "schema": config_schema(provider_cls)}
+        envelope = {
+            "config_schema_version": 1,
+            "provider": name,
+            "provider_version": provider_cls.version,
+            "schema": config_schema(provider_cls),
+        }
         print(json.dumps(envelope, indent=2))
         return 0
     if len(args) != 2 or args[0] not in ("--config", "--check-config", "--check-host"):
