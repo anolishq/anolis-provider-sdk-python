@@ -29,6 +29,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- `--config-schema` writes `provider_version`. The workbench refused to import a
+  provider's schema without it (anolishq/anolis-protocol#119).
 - The host requirement check now runs at startup too (executable profile §6).
   On an unmet requirement the provider stays up but not ready, exposes no
   devices, and reports `host_check` and `host_unmet` in `WaitReady`.
